@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Pokémon Việt Nam 2.5D — Hành Trình 64 Tỉnh Thành • 1.025 Loài • Giải Vô Địch Thế Giới</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f0a08">
+<meta name="description" content="Game phiêu lưu JRPG 2.5D Pokémon Việt Nam: 64 tỉnh thành cũ, 1.025 loài, hơn 640 nhiệm vụ, giải đấu 64 tỉnh và Giải Vô Địch Thế Giới tại Việt Nam.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23c8372d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffd84a'%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>window.PKVN_AUDIO_NO_BUTTON = true;</script>
+</head>
+<body>
+<div id="app">
+  <div id="scene-root" aria-label="Cảnh 2.5D"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-tl glass" id="hud-tl"></div>
+    <div class="hud-tr" id="hud-tr"></div>
+    <div class="party-strip" id="party-strip"></div>
+    <div class="map-panel glass hidden" id="map-panel"></div>
+    <div class="hint-bar" id="hint-bar">WASD / Mũi tên: di chuyển • E / Space: tương tác • Chạm vào cỏ cao để chạm trán Pokémon</div>
+    <div class="dpad" id="dpad" aria-label="Phím di chuyển ảo">
+      <button class="u" data-dx="0" data-dz="-1" aria-label="Lên">▲</button>
+      <button class="l" data-dx="-1" data-dz="0" aria-label="Trái">◀</button>
+      <button class="ac" data-act="interact" aria-label="Tương tác">E</button>
+      <button class="r" data-dx="1" data-dz="0" aria-label="Phải">▶</button>
+      <button class="d" data-dx="0" data-dz="1" aria-label="Xuống">▼</button>
+    </div>
+    <div class="toolbar" id="toolbar"></div>
+  </div>
+
+  <div id="battle-overlay"></div>
+  <div id="dialog-root"></div>
+  <div id="modal-root"></div>
+  <div id="title-screen" class="hidden"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="loading"><div class="spin"></div><div>Đang mở cổng hành trình 64 tỉnh thành…</div></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/data/pokemon_1025.js"></script>
+<script src="js/data/provinces_64.js"></script>
+<script src="js/data/quests_640.js"></script>
+<script src="js/engine/moves_and_types.js"></script>
+<script src="js/engine/battle_system.js"></script>
+<script src="js/data/tournaments_schedule.js"></script>
+<script src="js/engine/tournament_manager.js"></script>
+<script src="js/engine/game_state.js"></script>
+<script src="js/engine/audio_synth.js"></script>
+<script src="js/render/scene_25d_world.js"></script>
+<script src="js/ui/ui_panels.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
