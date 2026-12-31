@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/trails.css">
 <link rel="stylesheet" href="css/combat.css">
 <link rel="stylesheet" href="css/v10.css">
+<link rel="stylesheet" href="css/mobile-controls.css?v=101">
 </head>
 <body>
 <div id="app">
@@ -26,12 +27,14 @@
     <div class="party-strip" id="party-strip"></div>
     <div class="map-panel glass hidden" id="map-panel"></div>
     <div class="hint-bar" id="hint-bar">WASD / Mũi tên: di chuyển • Shift: chạy • E / Space: tương tác • M: Bản đồ • Q: Nhiệm vụ • B: Đội hình &amp; Võ đường</div>
-    <div class="dpad" id="dpad" aria-label="Phím di chuyển ảo">
-      <button class="u" data-dx="0" data-dz="-1" aria-label="Lên">▲</button>
-      <button class="l" data-dx="-1" data-dz="0" aria-label="Trái">◀</button>
-      <button class="ac" data-act="interact" aria-label="Tương tác">E</button>
-      <button class="r" data-dx="1" data-dz="0" aria-label="Phải">▶</button>
-      <button class="d" data-dx="0" data-dz="1" aria-label="Xuống">▼</button>
+    <div class="dpad" id="dpad" aria-label="Điều khiển cảm ứng">
+      <div id="move-stick" class="move-stick" aria-label="Joystick: kéo để đi, kéo xa để chạy">
+        <span class="stick-dir north" aria-hidden="true">▲</span><span class="stick-dir west" aria-hidden="true">◀</span>
+        <span class="stick-dir east" aria-hidden="true">▶</span><span class="stick-dir south" aria-hidden="true">▼</span>
+        <span id="stick-knob" class="stick-knob" aria-hidden="true"></span>
+        <span id="stick-label" class="stick-label" aria-hidden="true">DI CHUYỂN</span>
+      </div>
+      <button class="ac" id="touch-interact" type="button" aria-label="Tương tác"><strong>E</strong><span>Tương tác</span></button>
     </div>
     <div class="toolbar" id="toolbar"></div>
   </div>
@@ -63,12 +66,12 @@
 <script src="js/data/voice_manifest.js"></script>
 <script src="js/engine/audio_synth.js"></script>
 <script src="js/engine/voice_manager.js"></script>
-<script src="js/render/scene_25d_world.js"></script>
+<script src="js/render/scene_25d_world.js?v=101"></script>
 <script src="js/ui/ui_panels.js"></script>
 <script src="js/ui/voyage.js"></script>
 <script src="js/ui/goals.js"></script>
 <script src="js/ui/combat.js"></script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=101"></script>
 <script src="js/engine/trails.js"></script>
 </body>
 </html>

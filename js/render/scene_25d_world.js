@@ -3813,7 +3813,7 @@
       /* --- điều khiển --- */
       if (!OW.locked) {
         var kx = (S.keys.ArrowRight || S.keys.d || S.keys.D ? 1 : 0) - (S.keys.ArrowLeft || S.keys.a || S.keys.A ? 1 : 0), kz = (S.keys.ArrowDown || S.keys.s || S.keys.S ? 1 : 0) - (S.keys.ArrowUp || S.keys.w || S.keys.W ? 1 : 0);
-        var ix = kx + S.moveIn.x, iz = kz + S.moveIn.z, il = Math.hypot(ix, iz), vx = 0, vz = 0, spd = 4.4 * (S.keys.Shift ? 1.6 : 1);
+        var ix = kx + S.moveIn.x, iz = kz + S.moveIn.z, il = Math.hypot(ix, iz), vx = 0, vz = 0, spd = 4.4 * Math.max(S.keys.Shift ? 1.6 : 1, S.moveIn.speed || 1);
         if (il > 0.05) { vx = ix / Math.max(1, il) * spd; vz = iz / Math.max(1, il) * spd; pl.dest = null; if (il < 1) { vx = ix * spd; vz = iz * spd; } }
         else if (pl.dest) {
           var dest=pl.dest;
@@ -5187,7 +5187,7 @@
   function relXY(e) { var rc = S.root.getBoundingClientRect(); return [e.clientX - rc.left, e.clientY - rc.top]; }
   function typing(e) { var t = e.target; if (!t || !t.tagName) return false; var n = t.tagName.toLowerCase(); return n === 'input' || n === 'textarea' || n === 'select' || t.isContentEditable; }
   function resetKeys(){
-    S.keys={}; S.moveIn.x=S.moveIn.z=0;
+    S.keys={}; S.moveIn.x=S.moveIn.z=0; S.moveIn.speed=1;
     if(S.ow)S.ow.down=null;
     if(S.map)S.map.drag=null;
   }
@@ -5347,7 +5347,7 @@
     },
     setCurrentProvince: function (id) { if (S.map) { S.map.pl.currentProvinceId = id; MODES.VIETNAM_MAP_25D.rebuildDyn(); } },
     focusProvince: function (id, zoom) { if (S.map) MODES.VIETNAM_MAP_25D.focus(id, zoom); },
-    moveInput: function (dx, dz) { if(S.paused)return; S.moveIn.x = clamp(+dx || 0, -1, 1); S.moveIn.z = clamp(+dz || 0, -1, 1); },
+    moveInput: function (dx, dz, speed) { if(S.paused && (dx || dz))return; S.moveIn.x = clamp(+dx || 0, -1, 1); S.moveIn.z = clamp(+dz || 0, -1, 1); S.moveIn.speed = (dx || dz) ? clamp(+speed || 1, 1, 1.6) : 1; },
     interact: function () { return S.ow && !S.paused ? MODES.PROVINCE_OVERWORLD_25D.interact() : false; },
     resume: function () { if (S.ow) { S.ow.locked = false; S.ow.player.cool = 2.5; S.ow.pendingInfo = null; } },
     lock: function () { if (S.ow) S.ow.locked = true; },

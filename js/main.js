@@ -1784,17 +1784,66 @@
       }
       e.preventDefault();
     });
-    var dp = $id('dpad');
-    if (dp) {
-      var stop = function () { sceneCall('moveInput', 0, 0); };
-      dp.addEventListener('pointerdown', function (e) {
-        var b = e.target.closest('button'); if (!b) return;
+    var stick = $id('move-stick'), knob = $id('stick-knob'), label = $id('stick-label'), interactBtn = $id('touch-interact');
+    if (stick && knob && label && interactBtn) {
+      var activePointer = null;
+      var canMove = function () {
+        return M.started && !M.battle && M.mode === 'OVERWORLD' && !doc.hidden &&
+          !UI().modals.length && !$id('dialog-root').firstElementChild;
+      };
+      var stop = function (e) {
+        if (e && e.pointerId != null && activePointer !== e.pointerId) return;
+        var previous = activePointer; activePointer = null;
+        if (previous !== null && stick.hasPointerCapture(previous)) {
+          try { stick.releasePointerCapture(previous); } catch (err) {}
+        }
+        knob.style.transform = 'translate(-50%, -50%)';
+        stick.classList.remove('active', 'running');
+        label.textContent = 'DI CHUYỂN';
+        sceneCall('moveInput', 0, 0, 1);
+      };
+      var drag = function (e) {
+        if (e.pointerId !== activePointer) return;
+        if (!canMove()) { stop(); return; }
         e.preventDefault();
-        if (b.getAttribute('data-act') === 'interact') { sceneCall('interact'); return; }
-        try { b.setPointerCapture(e.pointerId); } catch (x) { /* bỏ qua */ }
-        sceneCall('moveInput', +b.getAttribute('data-dx'), +b.getAttribute('data-dz'));
+        var r = stick.getBoundingClientRect(), max = Math.min(r.width, r.height) * 0.34;
+        var x = (e.clientX - r.left - r.width / 2) / max;
+        var z = (e.clientY - r.top - r.height / 2) / max;
+        var len = Math.hypot(x, z), capped = Math.min(1, len);
+        var ux = len ? x / len : 0, uz = len ? z / len : 0;
+        // Inner dead zone and proportional speed; outer range ramps to existing Shift sprint.
+        var strength = Math.max(0, (capped - 0.16) / 0.84);
+        var velocity = strength < 0.72 ? strength / 0.72 : 1;
+        var speed = 1 + 0.6 * Math.max(0, (strength - 0.72) / 0.28);
+        knob.style.transform = 'translate(calc(-50% + ' + (ux * capped * max) + 'px), calc(-50% + ' + (uz * capped * max) + 'px))';
+        stick.classList.toggle('running', speed > 1.12);
+        label.textContent = speed > 1.12 ? 'CHẠY' : 'DI CHUYỂN';
+        sceneCall('moveInput', ux * velocity, uz * velocity, speed);
+      };
+      stick.addEventListener('pointerdown', function (e) {
+        if (activePointer !== null || !canMove() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        e.preventDefault(); activePointer = e.pointerId;
+        stick.classList.add('active');
+        try { stick.setPointerCapture(e.pointerId); } catch (err) {}
+        drag(e);
       });
-      ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach(function (n) { dp.addEventListener(n, stop); });
+      global.addEventListener('pointermove', drag, { passive: false });
+      ['pointerup', 'pointercancel'].forEach(function (n) { global.addEventListener(n, stop); });
+      stick.addEventListener('lostpointercapture', stop);
+      stick.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      interactBtn.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault(); if (canMove()) sceneCall('interact');
+      });
+      interactBtn.addEventListener('click', function (e) { if (e.detail === 0 && canMove()) sceneCall('interact'); });
+      global.addEventListener('blur', function () { stop(); });
+      global.addEventListener('resize', function () { if (activePointer !== null) stop(); });
+      doc.addEventListener('visibilitychange', function () { if (doc.hidden) stop(); });
+      if (global.MutationObserver) {
+        var touchObserver = new MutationObserver(function () { if (!canMove() && activePointer !== null) stop(); });
+        ['modal-root', 'dialog-root'].forEach(function (id) { touchObserver.observe($id(id), { childList: true }); });
+        touchObserver.observe($id('hud'), { attributes: true, attributeFilter: ['data-mode', 'class'] });
+      }
     }
     global.addEventListener('resize', function () { sceneCall('resize'); });
     global.addEventListener('beforeunload', function () { if (S() && M.started && !M.battle) G().save(); });
