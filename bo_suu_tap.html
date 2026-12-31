@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Bộ sưu tập Pokémon Việt Nam · V10.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193643;background:#edf2f2;font:15px/1.4 "Segoe UI",Arial,sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb672c;outline-offset:2px}
+main{height:100dvh;min-height:590px;display:grid;grid-template-columns:minmax(385px,34%) 1fr}
+aside{background:#fff;padding:24px 24px 0;display:flex;flex-direction:column;min-height:0;z-index:1;box-shadow:3px 0 40px #1835460b}
+header{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:750;margin-bottom:24px}
+header svg{background:#153541;border-radius:13px;width:44px;height:44px;padding:7px;color:#ffd492}
+header small{display:block;color:#5f777f;font-size:10px;letter-spacing:1.8px;text-transform:uppercase}input,select{background:#f1f5f6;border:1px solid #e3ebed;border-radius:11px;height:44px;padding:0 14px}
+label{position:relative}label svg{position:absolute;left:12px;top:12px;color:#74929a}input{width:100%;padding-left:42px}select{width:100%;font-size:14px;margin-top:9px}
+#count{font-size:13px;color:#607783;font-weight:600;padding:16px 0 12px}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow:auto;align-content:start;padding:2px 7px 24px 2px;flex:1;scrollbar-width:thin;scrollbar-color:#c5d7d8 transparent}
+#list button{border:1px solid #dfebeb;border-radius:16px;position:relative;text-align:left;display:flex;flex-direction:column;align-items:center;padding:8px 4px 9px;transition:background .18s}
+#list button:hover{background:#f3faf9}
+#list button[aria-pressed=true]{box-shadow:0 0 0 1px #007971;border-color:#007971;background:#e5f5f1;color:#005947}
+#list i{width:min(6.4vw,98px);min-width:72px;aspect-ratio:1;display:block;background-repeat:no-repeat}
+#list b{font-size:12px;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#list small{font-size:10px;color:#637783;font-weight:600;align-self:flex-start;padding-left:5px}
+#list p{grid-column:1/-1}
+section{--accent:#c8324a;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px 20px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 6%,transparent 75%),linear-gradient(140deg,#e2edef,#f9f9f6 50%,#d2e3e6)}
+#ref{position:absolute;right:28px;top:26px;color:#335867;text-underline-offset:4px;font-weight:600;font-size:13px;z-index:1}
+#idx{position:absolute;top:26px;left:30px;color:#3d6069;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:1px;font-size:13px}
+h1{margin:0;font-size:clamp(38px,4.2vw,74px);font-weight:750;line-height:1.2;letter-spacing:-.038em}
+#number{font-size:14px;letter-spacing:2.3px;color:#476970;font-weight:700}#badge{margin-top:8px;display:flex;gap:8px;justify-content:center}
+#badge b{border-radius:20px;padding:4px 16px;color:white;font-size:13px;letter-spacing:.2px}
+#stage{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 17px;touch-action:pan-y}
+#stage button{width:48px;height:48px;flex:0 0 auto;font-size:25px;font-weight:500;display:grid;place-items:center;background:#fff9;color:#2d525e;border:1px solid #c3d5d8;border-radius:100px;margin:0 4%}
+#stage button:hover{background:#fff}
+#art{width:min(48vh,425px);max-width:64%;position:relative;isolation:isolate;aspect-ratio:1}
+#art:before,#art:after{content:"";position:absolute;z-index:-2;display:block;left:14%;bottom:-2%;width:72%;height:15%;background:linear-gradient(170deg,#fff,#d1dfe1);border-radius:50%;box-shadow:0 2px 1px #fff inset,0 10px 1px #b5c9cc,0 15px 16px #17334238}
+#art:after{z-index:-1;left:25%;width:50%;bottom:1%;height:9%;box-shadow:none;background:radial-gradient(ellipse,#3549576b,transparent 66%);filter:blur(4px)}
+#photo{display:block;width:100%;position:relative;filter:drop-shadow(0 4px 2px #1421360b);user-select:none}
+#photo[hidden]{display:none!important}
+#flip{display:flex;border-radius:30px;background:#ffffffe0;margin:14px 0 16px;padding:4px;border:1px solid #cedfe1}
+#flip button{padding:9px 20px;border-radius:22px;font-size:14px;font-weight:600}
+#flip button[aria-pressed=true]{color:#fff;background:#183d49}
+#flip button[disabled]{opacity:.38;cursor:not-allowed}
+#stage3d{position:absolute;inset:0;z-index:2;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+#stage3d[hidden]{display:none!important}
+#stage3d .glb3d-canvas{width:100%!important;height:100%!important;display:block;cursor:grab}
+#stage3d .glb3d-canvas:active{cursor:grabbing}
+#stage3d .glb3d-loading,#stage3d .glb3d-msg{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#2c525f;text-align:center;padding:12px;pointer-events:none}
+#stage3d .glb3d-hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:10.5px;color:#1e4552;background:#ffffffeb;border:1px solid #c6dce0;border-radius:99px;padding:2px 9px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px #18354614}
+#data{font-size:14px;color:#32525c;text-align:center}
+#data span{display:inline-block;border-right:1px solid #b1c7cc;padding:0 18px}#data span:last-child{border:0}
+@media(max-width:970px){#stage button{margin:0}#stage{gap:2px}main{grid-template-columns:330px 1fr}aside{padding:16px 14px 0}#data span{padding:0 8px}}
+@media(max-width:750px){main{display:flex;flex-direction:column;min-height:595px}section{order:-1;padding:34px 12px 12px;flex-shrink:0}header{display:none}#stage{margin:2px 0 7px;justify-content:space-evenly}#art{width:min(51vw,29vh,260px)}#flip{margin:7px 0}#flip button{padding:7px 16px}#idx,#ref{font-size:11px;top:12px}#idx{left:16px}#ref{right:16px}h1{font-size:30px}#number,#badge b,#data{font-size:11px}#badge{margin-top:4px}#badge b{padding:2px 14px}aside{padding:12px 16px 0;flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:7px;grid-template-rows:auto auto minmax(0,1fr)}input,select{font-size:13px;padding-right:2px}select{margin:0;padding-left:6px}#list,#count{grid-column:1/-1}#count{padding:0 0 0 4px;font-size:11px}#list{padding-right:3px;grid-template-columns:repeat(auto-fill,minmax(89px,1fr))}#list i{min-width:64px}}
+
+aside {background:linear-gradient(148deg,#f5fafb,#fff 47%);border-right:1px solid #cfdfdf;box-shadow:0 0 48px #15384812}
+#list button{background:#ffffffa8;box-shadow:0 2px 4px #17334206}
+#list button[aria-pressed=true]{background:linear-gradient(145deg,#e5f8f0,#cbece5);box-shadow:0 0 0 1px #007971,0 6px 12px #083f3710}
+#flip,#stage>button{backdrop-filter:blur(14px);box-shadow:0 6px 18px #1733420a}
+#stage>button{background:#ffffffb8}
+#stage>button:hover{background:white}
+#art.showcase9{width:min(52vh,520px);max-width:64%}
+section[data-studio9] #stage{margin:4px 0 10px}
+section[data-studio9] #flip{margin:10px 0 12px}
+@media(max-width:750px){
+  #art.showcase9{width:min(69vw,31vh,300px);max-width:calc(100% - 90px)}
+  section[data-studio9] #stage{margin:2px 0 6px}
+  section[data-studio9] #flip{margin:7px 0}
+  #stage>button{width:40px;height:40px}
+  #flip button{padding:7px 11px}
+}
+@media(max-height:700px) and (min-width:751px){
+  #art.showcase9{width:min(46vh,320px)}
+  h1{font-size:34px}
+}
+</style>
+<main>
+<aside>
+<header><svg viewBox="0 0 52 38" fill="currentColor"><path d="M1 5Q18 6 26 23 23 7 49 1 3 0 1 5ZM1 5Q18 6 26 23 23 7 49 1 37 12 33 19L48 15 30 26 26 37 22 26 4 15 19 20Z"/></svg><div><small>Pokémon Việt Nam · V10.0</small>Bộ sưu tập 3D</div></header>
+<label><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="Tên hoặc số" aria-label="Tìm tên hoặc số Pokémon"></label>
+<select id="gen" aria-label="Lọc Pokémon"><option value="">Tất cả các loài (1.025)</option><option value="custom">Có mô hình 3D</option><option value="new3d">Loài 3D mới cập nhật</option><option value="v7_54">54 mẫu dựng riêng V7</option></select>
+<div id="count" aria-live="polite"></div>
+<div id="list"></div>
+</aside>
+<section>
+<div id="idx"></div><a id="ref" target="_blank" rel="noopener noreferrer">Pokédex chính thức ↗</a>
+<div id="number"></div><h1></h1><div id="badge"></div>
+<div id="stage">
+<button id="prev" aria-label="Loài trước">‹</button>
+<div id="art"><img id="photo" draggable="false"><div id="stage3d" hidden></div></div>
+<button id="next" aria-label="Loài kế tiếp">›</button>
+</div>
+<div id="flip"><button data-face="f" aria-pressed="true">Mặt trước</button><button data-face="b" aria-pressed="false">Mặt sau</button><button data-face="3d" aria-pressed="false">3D 360°</button></div>
+<div id="data"></div>
+</section>
+</main>
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/GLTFLoader.js"></script>
+<script src="./js/data/pokemon_1025.js"></script>
+<script src="./js/data/models_3d_manifest.js"></script>
+<script src="./js/render/motion10.js"></script>
+<script src="./js/render/glb_pbr_kit.js"></script>
+<script src="./js/render/viewer_3d_glb.js"></script>
+<script>
+const $=s=>document.querySelector(s), all=PKVN_POKEMON_1025, meta=PKVN_ATLAS_META;
+const m3d=window.PKVN_MODELS_3D||{ids:[],v7Handcrafted54:[],upgradedIds:[],has:()=>false,isNew3D:()=>false,isV7Handcrafted:()=>false};
+const originals=new Set(m3d.ids);
+document.title+=' · '+originals.size+' mô hình 3D';
+const new3dSet=new Set(m3d.upgradedIds||[]);
+const v7Set=new Set(m3d.v7Handcrafted54||[]);
+const optCustom=$('#gen option[value="custom"]');if(optCustom)optCustom.textContent='Có mô hình 3D ('+originals.size+')';
+const optNew=$('#gen option[value="new3d"]');if(optNew)optNew.textContent=new3dSet.size+' loài 3D mới cập nhật';
+const optV7=$('#gen option[value="v7_54"]');if(optV7)optV7.textContent=v7Set.size+' mẫu dựng riêng V7';
+const types={grass:['Cỏ','418047'],bug:['Bọ','69812c'],normal:['Thường','606873'],fire:['Lửa','c1481f'],water:['Nước','2274b6'],electric:['Điện','ae6e00'],rock:['Đá','8b7451'],ground:['Đất','975a39'],ghost:['Ma','6d59a4'],fighting:['Giác đấu','b74741'],dark:['Bóng tối','44414e'],psychic:['Siêu linh','b6407b'],fairy:['Tiên','bb5682'],dragon:['Rồng','5c58c6'],steel:['Thép','4c6d84'],poison:['Độc','964d9b'],ice:['Băng','297d92'],flying:['Bay','5975a3']};
+const folder='./', num=i=>String(i).padStart(4,'0');
+let id=+location.hash.slice(1)||212, face='f', data=all, viewer3d=null;
+if(!PKVN_POKEMON_BY_ID[id])id=212;
+for(let n=1;n<=9;n++)$('#gen').add(new Option('Thế hệ '+n,n));
+function destroy3D(){if(viewer3d){viewer3d.destroy();viewer3d=null;}}
+function updateFaceButtons(has3d){
+ const b3d=$('[data-face="3d"]');
+ if(b3d){b3d.disabled=!has3d;b3d.title=has3d?'Xem mô hình 3D xoay 360°':'Loài này chưa có tệp 3D .glb';}
+ document.querySelectorAll('[data-face]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.face===face)));
+}
+function show(n,scroll=true){
+ const p=PKVN_POKEMON_BY_ID[n];if(!p)return;
+ const idChanged=(id!==p.id);
+ id=p.id;const code=num(id);const has3d=m3d.has(id);
+ if(face==='3d'&&!has3d)face='f';
+ $('#number').textContent='#'+code;
+ $('h1').textContent=p.name;
+ $('#idx').textContent='THẾ HỆ '+p.gen;
+ if (location.search==='?game') $('#idx').innerHTML='<a href="./index.html" style="text-decoration:none;color:#193d48;letter-spacing:0">‹ Về trò chơi</a>';
+ $('#ref').href='https://sg.portal-pokemon.com/pokedex/'+code+'/';
+ $('#badge').innerHTML=p.types.map(t=>`<b style="background:#${types[t][1]}">${types[t][0]}</b>`).join('');
+ const srcLabel=v7Set.has(id)?'Dựng riêng V7 + 3D':(has3d?'Mô hình 3D':'Hình nổi 2.5D');
+ $('#data').innerHTML=[(p.heightDm/10).toLocaleString('vi')+' m',(p.weightHg/10).toLocaleString('vi')+' kg',srcLabel].map(t=>'<span>'+t+'</span>').join('');
+ updateFaceButtons(has3d);
+ if(face==='3d'){
+  $('#photo').hidden=true;$('#stage3d').hidden=false;
+  if(!viewer3d)viewer3d=window.PKVN_GLB_VIEWER.mount($('#stage3d'),id,{autoSpin:true});
+  else if(idChanged)viewer3d.setSpecies(id);
+ }else{
+  destroy3D();$('#stage3d').hidden=true;$('#photo').hidden=false;
+  $('#photo').src=folder+'assets/forms/'+face+'/'+id+'.png';$('#photo').alt=p.name+(face==='f'?' phía trước':' phía sau');
+ }
+ $('#list [aria-pressed=true]')?.setAttribute('aria-pressed','false');
+ const el=$('#m'+id);el?.setAttribute('aria-pressed','true');
+ if(scroll&&el){
+  const box=$('#list'),r=el.getBoundingClientRect(),w=box.getBoundingClientRect();
+  if (r.top<w.top||r.bottom>w.bottom) box.scrollTop+=Math.round(r.top-w.top)-(r.height+9)*Math.floor((w.height/(r.height+9)-1)/2);
+ }
+}
+const normalized=s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+function matchGen(p,gen){
+ if(!gen)return true;
+ if(gen==='custom')return originals.has(p.id);
+ if(gen==='new3d')return new3dSet.has(p.id);
+ if(gen==='v7_54')return v7Set.has(p.id);
+ return p.gen==gen;
+}
+function filter(first){
+ let q=normalized($('#q').value),gen=$('#gen').value;
+ data=all.filter(p=>matchGen(p,gen)&&(!q||normalized(p.name).includes(q)||normalized(p.slug).includes(q)||+q===p.id));
+ $('#count').textContent=data.length.toLocaleString('vi')+' loài';
+ $('#list').innerHTML=data.map(p=>{
+  const [k,x,y]=p.atlas,dx=x/(meta.cols-1)*100,dy=y/(meta.rows-1)*100;
+  return `<button id="m${p.id}" data-id="${p.id}" aria-pressed="false"><small>#${num(p.id)}</small><i style="background-image:url(${folder+meta.sheets[k]});background-size:2000% 1800%;background-position:${dx}% ${dy}%"></i><b>${p.name}</b></button>`;
+ }).join('')||'<p>Chưa tìm thấy. Hãy thử số hoặc tên khác.</p>';
+ if(data.length)show(data.some(p=>p.id===id)&&!first?id:data[0].id);
+ else $('#list').scrollTop=0;
+}
+function change(k){
+ if(!data.length)return;
+ const idx=data.findIndex(p=>p.id===id);show(data[(data.length+idx+k)%data.length].id);
+}
+function side(s){
+ if(s==='3d'&&!m3d.has(id))return;
+ face=s;show(id,false);
+}
+$('#q').oninput=()=>filter(true);$('#gen').onchange=()=>filter(true);
+$('#list').onclick=e=>{let el=e.target.closest('button');if(el)show(+el.dataset.id,false)};
+$('#flip').onclick=e=>{if(e.target.dataset.face)side(e.target.dataset.face)};
+$('#prev').onclick=()=>change(-1);$('#next').onclick=()=>change(1);
+document.addEventListener('keydown',e=>{
+ if(/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();change(e.key==='ArrowLeft'?-1:1)}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();side(e.key==='ArrowUp'?'f':'b')}
+ if(e.key==='3'){side('3d')}
+});
+let x0=null;$('#art').onpointerdown=e=>{if(face==='3d')return;x0=e.clientX;$('#art').setPointerCapture(e.pointerId)};
+$('#art').onpointerup=e=>{if(face==='3d'||x0===null)return;if(Math.abs(e.clientX-x0)>40)side(face==='f'?'b':'f');x0=null;};
+if(location.search==='?game') $('#gen').value='custom';
+window.addEventListener('hashchange',()=>{
+ const nid=+location.hash.slice(1);
+ if(nid&&PKVN_POKEMON_BY_ID[nid])show(nid,true);
+});
+filter(false);
+</script>
+</html>

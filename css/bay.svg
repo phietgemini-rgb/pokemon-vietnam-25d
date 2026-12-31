@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#123054"/><stop offset=".34" stop-color="#da827b"/><stop offset=".59" stop-color="#ffd785"/><stop offset=".6" stop-color="#ef9d73"/><stop offset=".8" stop-color="#287682"/><stop offset="1" stop-color="#082439"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fff594"/><stop offset="1" stop-color="#ff9d49" stop-opacity="0"/></radialGradient>
+<path id="isle" d="M0 0l30-39 12-78 21-30 8-67 15-11 16-46 29-17 23 2 9 13 23-2 13 17 7 86 27 53 14 82 38 37Z"/>
+<g id="sail"><path fill="#fa703c" d="M0 0Q42 76 23 174L-99 158Q-52 103 0 0"/><path stroke="#862c29" stroke-width="5" fill="none" d="M-6 18l15 6M-18 45l36 7M-32 73l58 9M-49 103l76 11M-72 133l98 13M0 0V209"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1500v900H0z"/>
+<circle cx="1060" cy="355" r="350" fill="url(#light)"/><circle cx="1060" cy="355" r="133" fill="#fff4bb"/>
+<path fill="#ffe3b7" opacity=".44" d="M623 228l238-10 45 7 97 3zM1142 290l128-9 65 5 156 4zM837 389l110-9 96 9z"/>
+<g fill="#975f69"><use href="#isle" transform="translate(790 535) scale(.8 .43)"/><use href="#isle" transform="translate(1110 535) scale(.91 .63)"/></g>
+<g fill="#48526b"><use href="#isle" transform="translate(629 554) scale(1 .99)"/><use href="#isle" transform="translate(1200 553) scale(1.1 1.15)"/></g>
+<g fill="#173f51"><use href="#isle" transform="translate(415 592) scale(1.45 1.6)"/><use href="#isle" transform="translate(1322 590) scale(1.12 1.7)"/></g>
+<path fill="#ffe098" d="M930 543h237l-120 6zm53 20h176l-126 6zm-64 22h226l-145 5zm88 22h217l-149 4zm-116 30h254l-102 5zm80 27h245l-167 4zm-97 38h238l-113 4z"/>
+<g fill="none" stroke="#352f40" stroke-width="4"><path d="M834 178q22 2 31 16 5-15 26-19m-3-36q12 0 20 9 7-10 20-12m191 78q17 1 24 12 8-12 21-13"/></g>
+<g transform="translate(1090 430) scale(.86)"><use href="#sail"/><use href="#sail" transform="translate(-120 59) scale(.66)"/><path fill="#12283c" d="M-225 182q130 31 317-4l-34 41h-236zM10 184v-26h52v26z"/></g>
+<path fill="#103044" opacity=".65" d="M934 625h207l-80 7 46 9-90 5 77 13-118-6 24-10z"/>
+<path fill="#091f31" d="M1500 591l-58 25-37 57-128 38-92 81-220 55-220 53h755z"/>
+</svg>

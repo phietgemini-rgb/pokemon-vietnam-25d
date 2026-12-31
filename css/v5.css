@@ -1,0 +1,5 @@
+.passport{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:14px;color:#c5dfe8;line-height:1.55}
+.passport h3{color:#ffd983;font-size:18px;margin-bottom:6px}
+.passport summary{padding:10px;cursor:pointer;color:#65e4c9;background:#12354a;border-radius:8px;margin:7px 0}
+.stamp{display:grid;grid-template-columns:1fr 78px 54px;border-bottom:1px solid var(--line);padding:6px;font-size:13px}
+.stamp b{color:#ffdb86}

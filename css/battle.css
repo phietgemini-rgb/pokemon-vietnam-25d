@@ -1,0 +1,41 @@
+#battle-overlay {
+  --glass-strong: linear-gradient(130deg, #0b2638fa, #061525f5);
+  --line-strong: #578b9d88;
+  --gold: #ffda83;
+  --text-2: #c5dbe4;
+  color: #f1faff;
+}
+#battle-overlay :is(.b-info,.b-log,.b-panel,.b-banner) {
+  background: var(--glass-strong);
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  box-shadow: 0 7px 22px #02101e52;
+}
+#battle-overlay .b-info.enemy { border-left: 4px solid #ff987d }
+#battle-overlay .b-info.player { border-right: 4px solid #5bedcc }
+#battle-overlay .b-log { line-height: 1.45; scrollbar-color: #387488 transparent }
+.b-log p:not(:last-child) { opacity: .78 }
+.b-log p:last-child { border-left: 2px solid #5bedcc; padding-left: 8px }
+#battle-overlay .b-tabs .btn:not(.spirit-btn) {
+  background: #143548; border-color: #385363; color: #d6ebf3; box-shadow: none;
+}
+#battle-overlay .b-tabs .btn.on { background: #65e7cb; border-color: transparent; color: #09252d }
+.b-tabs kbd { font-size: 11px; font-weight: 700; border: 1px solid; border-radius: 4px; padding: 0 3px; opacity: .8 }
+#battle-overlay .b-tabs .btn.catch-ready { background: #ffdb85; color: #122537; font-size: 0 }
+#battle-overlay .b-tabs .btn.catch-ready:before { content: 'Thử bắt  [I]'; font-size: 13px }
+#battle-overlay .move-btn { background: #163548; color: #f9fbff; border-radius: 10px; padding: 4px 8px; gap: 2px }
+#battle-overlay .move-btn.suggested { background: #104343; box-shadow: inset 0 0 0 1px #5bedcc }
+#battle-overlay button:is(:hover,:focus-visible):enabled { outline: 2px solid #ffdb85; outline-offset: -2px }
+.move-btn .tactic { display: flex; gap: 5px; align-items: center; color: #ffdb85; font-size: 11px }
+.move-btn .tactic:empty { display: none }
+.move-btn :is(.eff-x4,.eff-x2) { color: #082b35; background: #76efd0 }
+.move-btn .mi .tabnum { margin-left: auto }
+@media(max-width: 990px) {
+  .b-tabs kbd { display: none }
+  #battle-overlay .move-btn { padding: 3px 4px }
+  .move-btn .mi { gap: 3px }
+}
+@media(max-height: 650px) {
+  #battle-overlay .move-btn { padding-block: 2px; gap: 1px }
+}
+
